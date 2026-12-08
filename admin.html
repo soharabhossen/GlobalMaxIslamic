@@ -32,10 +32,10 @@ header b{font-size:19px;color:var(--dk)}
 .sm{padding:7px 14px;border-radius:14px;border:1.5px solid rgba(200,150,46,.5);background:#fff;color:var(--dk);font-weight:700;cursor:pointer}
 main{padding:14px 14px calc(96px + env(safe-area-inset-bottom,0px));max-width:640px;margin:auto}
 .sec>.card{margin-bottom:14px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1.5px solid rgba(200,150,46,.35);z-index:6}
-nav button{flex:1;padding:10px 4px;border:0;border-radius:14px;background:transparent;font-weight:800;color:var(--mut);cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1.5px solid rgba(200,150,46,.35);z-index:6}
+nav button{flex:1;padding:10px 2px;border:0;border-radius:14px;background:transparent;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
 nav button.on{background:linear-gradient(180deg,#fff3c4,#e6b94d 55%,#c8962e);color:#3a2606}
-.hint{font-size:13px;color:var(--mut);margin:4px 0 0;font-weight:400}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0;font-weight:400}
 .item{background:rgba(255,255,255,.8);border:1.5px solid #fff;border-radius:18px;padding:12px 14px;margin-bottom:10px;box-shadow:0 6px 16px rgba(60,45,15,.08)}
 .item .a{font-family:'Amiri',serif;direction:rtl;text-align:right;font-size:20px;white-space:pre-line;font-weight:700}
 .item .b{white-space:pre-line;margin-top:4px;font-size:15px;color:#2a3a34}
@@ -44,6 +44,26 @@ nav button.on{background:linear-gradient(180deg,#fff3c4,#e6b94d 55%,#c8962e);col
 .tools button:disabled{opacity:.35}
 .tools .del{color:#b3261e;border-color:rgba(179,38,30,.4)}
 .n{display:inline-block;min-width:26px;text-align:center;font-size:13px;font-weight:800;color:#3a2606;background:linear-gradient(180deg,#fff3c4,#e6b94d);border-radius:10px;padding:0 6px;margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{padding:7px 14px;border-radius:20px;border:1.5px solid rgba(200,150,46,.5);background:#fff;color:var(--dk);font-weight:700;cursor:pointer}
+.chip.on{background:linear-gradient(180deg,#fff3c4,#e6b94d 55%,#c8962e);color:#3a2606;border-color:#c8962e}
+.add{display:flex;gap:8px;align-items:center}
+.add input{margin:0;flex:1}.add .btn{margin:0;padding:11px 16px}
+.st{background:#fff;border:1.5px solid rgba(200,150,46,.35);border-radius:16px;padding:12px;text-align:center}
+.st b{display:block;font-size:30px;line-height:1.2;color:var(--dk)}
+.st span{font-size:13px;color:var(--mut)}
+.st.live b{color:#1e7a4a}
+.st.live.off b{color:#c62828}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#c62828;box-shadow:0 0 0 3px rgba(198,40,40,.18);flex:none;transition:background .3s}
+.dot.on{background:#1faa5c;box-shadow:0 0 0 3px rgba(31,170,92,.25);animation:pl 1.8s ease-out infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(31,170,92,.55)}100%{box-shadow:0 0 0 10px rgba(31,170,92,0)}}
+@media (prefers-reduced-motion:reduce){.dot.on{animation:none}}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:20px;background:rgba(255,255,255,.7);border:1.5px solid rgba(200,150,46,.35);font-size:13.5px;font-weight:700;color:var(--txt)}
+.pill em{font-style:normal}
+.obs{display:flex;gap:12px;margin-top:14px}
+.ob{flex:1;padding:14px 8px;border-radius:16px;border:2px solid #cfcfcf;background:#ececec;color:#9a9a9a;font-weight:800;font-size:17px;cursor:default;transition:all .3s}
+.ob.on-g{background:linear-gradient(180deg,#52d98a,#1faa5c);border-color:#1faa5c;color:#fff;box-shadow:0 0 18px rgba(31,170,92,.65),inset 0 1px 2px rgba(255,255,255,.5)}
+.ob.on-r{background:linear-gradient(180deg,#ef6b6b,#c62828);border-color:#c62828;color:#fff;box-shadow:0 0 18px rgba(198,40,40,.6),inset 0 1px 2px rgba(255,255,255,.4)}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:rgba(22,36,32,.9);color:#fff3c4;padding:9px 18px;border-radius:22px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90%;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 </style></head><body>
@@ -59,7 +79,7 @@ nav button.on{background:linear-gradient(180deg,#fff3c4,#e6b94d 55%,#c8962e);col
 </div>
 
 <div id="app" hidden>
- <header><b>অ্যাডমিন প্যানেল</b><button class="sm" id="lo">লগআউট</button></header>
+ <header><b>অ্যাডমিন প্যানেল</b><span class="pill"><i class="dot"></i><em class="ptxt">অফলাইন</em></span><button class="sm" id="lo">লগআউট</button></header>
  <main>
   <section id="s1" class="sec">
    <div class="card">
@@ -100,10 +120,20 @@ nav button.on{background:linear-gradient(180deg,#fff3c4,#e6b94d 55%,#c8962e);col
 
   <section id="s3" class="sec" hidden>
    <div class="card">
-    <label style="margin-top:0">বিষয় (ক্যাটাগরি) বেছে নিন<select id="cat"></select></label>
+    <label style="margin-top:0">মূল বিষয় (ক্যাটাগরি) বেছে নিন<select id="cat"></select></label>
+   </div>
+   <div class="card">
+    <h3>সাব-ক্যাটাগরি (ভেতরের বাটন)</h3>
+    <div class="chips" id="chips"></div>
+    <div class="add"><input id="sn" placeholder="নতুন সাব-ক্যাটাগরির নাম"><button class="btn" id="sa">যোগ করুন</button></div>
+    <div class="tools" id="stools" hidden>
+     <button data-s="l">← আগে</button><button data-s="r">পরে →</button><button data-s="e">নাম বদলান</button><button class="del" data-s="d">মুছুন</button>
+    </div>
+    <p class="hint">“সরাসরি” মানে মূল বিষয়ের সাব-ক্যাটাগরি ছাড়া কন্টেন্ট। কোনো সাব-ক্যাটাগরি বেছে নিলে নিচের কন্টেন্ট সেখানেই যোগ হবে।</p>
    </div>
    <div class="card">
     <h3 id="fh">নতুন কন্টেন্ট যোগ করুন</h3>
+    <p class="hint" id="dest" style="margin:0 0 4px"></p>
     <label style="margin-top:0">আরবি / মূল লেখা<textarea id="ar" rows="3" dir="rtl"></textarea></label>
     <label>বাংলা অর্থ / বিবরণ<textarea id="bn" rows="4"></textarea></label>
     <div class="row"><button class="btn" id="sv">যোগ করুন</button><button class="btn ghost" id="cc" hidden>বাতিল</button></div>
@@ -111,11 +141,24 @@ nav button.on{background:linear-gradient(180deg,#fff3c4,#e6b94d 55%,#c8962e);col
    <h3 id="lh" style="margin:6px 4px 10px">কন্টেন্ট তালিকা</h3>
    <div id="list"></div>
   </section>
+
+  <section id="s4" class="sec" hidden>
+   <div class="card">
+    <h3>এই মুহূর্তে অ্যাপের ভেতরে</h3>
+    <div class="st live off" id="livebox"><b id="a_now">০</b><span>এখন কতজন সক্রিয় আছেন</span></div>
+    <div class="obs">
+     <button class="ob" id="bOn" type="button">অনলাইন</button>
+     <button class="ob" id="bOff" type="button">অফলাইন</button>
+    </div>
+    <p class="hint" id="a_nowhint">কেউ অ্যাপের ভেতরে থাকলে অনলাইন সবুজ জ্বলবে ও সংখ্যা দেখাবে; কেউ না থাকলে অফলাইন লাল জ্বলবে।</p>
+   </div>
+  </section>
  </main>
  <nav>
   <button data-t="s1" class="on">হোম বার্তা</button>
   <button data-t="s2">অনুদান</button>
   <button data-t="s3">কন্টেন্ট</button>
+  <button data-t="s4">অ্যানালিটিক্স</button>
  </nav>
 </div>
 <div class="toast" id="t"></div>
@@ -123,9 +166,9 @@ nav button.on{background:linear-gradient(180deg,#fff3c4,#e6b94d 55%,#c8962e);col
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-/* ফায়ারবেস কনফিগ — Firebase Console > Project settings > Your apps থেকে কপি করে বসান */
-var FB_CONFIG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT.appspot.com",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
+var FB_CONFIG={apiKey:"AIzaSyC7vgSJordFLnRruXCQcnXWOwNwo5CJH50",authDomain:"globalmaxislamic.firebaseapp.com",databaseURL:"https://globalmaxislamic-default-rtdb.firebaseio.com",projectId:"globalmaxislamic",storageBucket:"globalmaxislamic.firebasestorage.app",messagingSenderId:"1020826350929",appId:"1:1020826350929:web:552b32a8b2a1ad91100f70"};
 
 var CATS=["সালাত","সকাল - সন্ধ্যা","ঘুম","রমাদান - সিয়াম","কুরআনের দোয়া","খাদ্য ও পানীয়","অসুস্থতা - মৃত্যু","রুকইয়াহ","আশ্রয় প্রার্থনা","সামাজিক","পরিবার","সম্পত্তি - রিজিক","শুকরিয়া - অনুতাপ","পবিত্রতা","কাপড় পরিধান","হজ্জ - উমরা","সফর","প্রকৃতি"];
 var DEF={
@@ -144,16 +187,24 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function toast(m){var t=$('t');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2000)}
 function bn(n){return String(n).replace(/\d/g,function(m){return '০১২৩৪৫৬৭৮৯'[m]})}
 
-var db,auth,cur=[],editId=null,unsub=null;
+var db,auth,cur=[],subs=[],curSub='',editId=null,unsub=null,usub=null,upres=null;
 
-if(FB_CONFIG.apiKey==="YOUR_API_KEY"){
+function stopAll(){
+ [unsub,usub].forEach(function(f){if(f)f()});
+ unsub=usub=null;
+ if(upres){firebase.database().ref('presence').off('value',upres);upres=null}
+ setOnline(0);$('a_now').textContent='০';
+}
+
+if(FB_CONFIG.apiKey==="YOUR_API_KEY"||typeof firebase==='undefined'){
  $('err').textContent='আগে ফাইলের FB_CONFIG অংশে আপনার Firebase কনফিগ বসান।';
 }else{
  firebase.initializeApp(FB_CONFIG);
  auth=firebase.auth();db=firebase.firestore();
  auth.onAuthStateChanged(function(u){
   $('login').hidden=!!u;$('app').hidden=!u;
-  if(u){loadCfg();loadCat()}else if(unsub){unsub();unsub=null}
+  stopAll();
+  if(u){loadCfg();loadCat();loadLive()}
  });
 }
 
@@ -197,42 +248,94 @@ function saveSec(id){
 }
 document.querySelectorAll('[data-save]').forEach(function(b){b.onclick=function(){saveSec(b.dataset.save)}});
 
-/* কন্টেন্ট ব্যবস্থাপনা */
+/* কন্টেন্ট ব্যবস্থাপনা (মূল বিষয় > সাব-ক্যাটাগরি > কন্টেন্ট) */
 CATS.forEach(function(c){var o=document.createElement('option');o.value=o.textContent=c;$('cat').appendChild(o)});
 $('cat').onchange=loadCat;
+
+function curSubObj(){return subs.filter(function(s){return s.id===curSub})[0]}
+function view(){return cur.filter(function(d){return (d.sub||'')===curSub})}
 
 function resetForm(){editId=null;$('ar').value='';$('bn').value='';$('fh').textContent='নতুন কন্টেন্ট যোগ করুন';$('sv').textContent='যোগ করুন';$('cc').hidden=true}
 $('cc').onclick=resetForm;
 
 function loadCat(){
  if(!db)return;
- if(unsub)unsub();
- resetForm();
- $('lh').textContent='“'+$('cat').value+'” এর কন্টেন্ট';
+ if(unsub)unsub();if(usub)usub();
+ resetForm();cur=[];subs=[];curSub='';
+ var c=$('cat').value;
  $('list').innerHTML='<p class="mut">লোড হচ্ছে...</p>';
- unsub=db.collection('duas').where('cat','==',$('cat').value).onSnapshot(function(q){
+ usub=db.collection('subcats').where('cat','==',c).onSnapshot(function(q){
+  subs=[];q.forEach(function(d){var x=d.data();x.id=d.id;subs.push(x)});
+  subs.sort(function(a,b){return (a.order||0)-(b.order||0)});
+  if(curSub&&!curSubObj())curSub='';
+  renderAll();
+ },function(e){toast('সাব-ক্যাটাগরি লোড হয়নি: '+e.message)});
+ unsub=db.collection('duas').where('cat','==',c).onSnapshot(function(q){
   cur=[];q.forEach(function(d){var x=d.data();x.id=d.id;cur.push(x)});
   cur.sort(function(a,b){return (a.order||0)-(b.order||0)});
-  renderList();
+  renderAll();
  },function(e){$('list').innerHTML='<p class="err">লোড করা যায়নি: '+esc(e.message)+'</p>'});
 }
+
+function renderAll(){renderChips();renderList()}
+function renderChips(){
+ var n={};cur.forEach(function(d){var k=d.sub||'';n[k]=(n[k]||0)+1});
+ var h='<button class="chip'+(curSub===''?' on':'')+'" data-s="">সরাসরি ('+bn(n['']||0)+')</button>';
+ subs.forEach(function(s){h+='<button class="chip'+(curSub===s.id?' on':'')+'" data-s="'+esc(s.id)+'">'+esc(s.title)+' ('+bn(n[s.id]||0)+')</button>'});
+ $('chips').innerHTML=h;$('stools').hidden=!curSub;
+ var s=curSubObj(),path=$('cat').value+(s?' › '+s.title:' (সরাসরি)');
+ $('dest').textContent='কন্টেন্ট যোগ হবে: '+path;
+ $('lh').textContent='“'+path+'” এর কন্টেন্ট';
+}
+$('chips').onclick=function(e){
+ var b=e.target.closest('.chip');if(!b)return;
+ curSub=b.dataset.s;resetForm();renderAll();
+};
+$('sa').onclick=function(){
+ var t=$('sn').value.trim();
+ if(!t){toast('সাব-ক্যাটাগরির নাম লিখুন');return}
+ db.collection('subcats').add({cat:$('cat').value,title:t,order:Date.now()}).then(function(){$('sn').value='';toast('যোগ হয়েছে ✓')},function(e){toast('যোগ হয়নি: '+e.message)});
+};
+$('stools').onclick=function(e){
+ var b=e.target.closest('button');if(!b)return;
+ var s=curSubObj();if(!s)return;
+ var a=b.dataset.s,i=subs.indexOf(s);
+ if(a==='e'){
+  var t=prompt('নতুন নাম লিখুন',s.title);
+  if(t&&t.trim())db.collection('subcats').doc(s.id).update({title:t.trim()}).then(function(){toast('আপডেট হয়েছে ✓')},function(er){toast('আপডেট হয়নি: '+er.message)});
+ }else if(a==='d'){
+  var items=cur.filter(function(d){return d.sub===s.id});
+  if(!confirm('“'+s.title+'” এবং এর ভেতরের '+bn(items.length)+'টি কন্টেন্ট মুছে ফেলবেন?'))return;
+  var bt=db.batch();
+  items.forEach(function(d){bt.delete(db.collection('duas').doc(d.id))});
+  bt.delete(db.collection('subcats').doc(s.id));
+  bt.commit().then(function(){toast('মুছে ফেলা হয়েছে')},function(er){toast('মোছা যায়নি: '+er.message)});
+ }else{
+  var n=subs[a==='l'?i-1:i+1];if(!n)return;
+  var b2=db.batch();
+  b2.update(db.collection('subcats').doc(s.id),{order:n.order||0});
+  b2.update(db.collection('subcats').doc(n.id),{order:s.order||0});
+  b2.commit().catch(function(er){toast('সরানো যায়নি: '+er.message)});
+ }
+};
+
 function renderList(){
- var l=$('list');
- if(!cur.length){l.innerHTML='<p class="mut">এই বিষয়ে এখনো কোনো কন্টেন্ট নেই।</p>';return}
- l.innerHTML=cur.map(function(d,i){
+ var l=$('list'),V=view();
+ if(!V.length){l.innerHTML='<p class="mut">এখানে এখনো কোনো কন্টেন্ট নেই। উপরের ফর্ম থেকে যোগ করুন।</p>';return}
+ l.innerHTML=V.map(function(d,i){
   return '<div class="item"><span class="n">'+bn(i+1)+'</span>'+
    (d.ar?'<div class="a">'+esc(d.ar)+'</div>':'')+
    (d.bn?'<div class="b">'+esc(d.bn)+'</div>':'')+
    '<div class="tools">'+
    '<button data-a="up" data-i="'+i+'"'+(i===0?' disabled':'')+'>↑</button>'+
-   '<button data-a="dn" data-i="'+i+'"'+(i===cur.length-1?' disabled':'')+'>↓</button>'+
+   '<button data-a="dn" data-i="'+i+'"'+(i===V.length-1?' disabled':'')+'>↓</button>'+
    '<button data-a="ed" data-i="'+i+'">সম্পাদনা</button>'+
    '<button class="del" data-a="rm" data-i="'+i+'">মুছুন</button></div></div>';
  }).join('');
 }
 $('list').onclick=function(e){
  var b=e.target.closest('button');if(!b||b.disabled)return;
- var a=b.dataset.a,i=+b.dataset.i,d=cur[i];if(!d)return;
+ var V=view(),a=b.dataset.a,i=+b.dataset.i,d=V[i];if(!d)return;
  if(a==='ed'){
   editId=d.id;$('ar').value=d.ar||'';$('bn').value=d.bn||'';
   $('fh').textContent='কন্টেন্ট সম্পাদনা করুন';$('sv').textContent='আপডেট করুন';$('cc').hidden=false;
@@ -240,7 +343,7 @@ $('list').onclick=function(e){
  }else if(a==='rm'){
   if(confirm('এই কন্টেন্টটি মুছে ফেলবেন?'))db.collection('duas').doc(d.id).delete().then(function(){toast('মুছে ফেলা হয়েছে')},function(er){toast('মোছা যায়নি: '+er.message)});
  }else{
-  var n=cur[a==='up'?i-1:i+1];if(!n)return;
+  var n=V[a==='up'?i-1:i+1];if(!n)return;
   var b2=db.batch();
   b2.update(db.collection('duas').doc(d.id),{order:n.order||0});
   b2.update(db.collection('duas').doc(n.id),{order:d.order||0});
@@ -250,9 +353,26 @@ $('list').onclick=function(e){
 $('sv').onclick=function(){
  var ar=$('ar').value.trim(),bnT=$('bn').value.trim();
  if(!ar&&!bnT){toast('আরবি বা বাংলা কিছু লিখুন');return}
- var data={cat:$('cat').value,ar:ar,bn:bnT},p;
+ var data={cat:$('cat').value,sub:curSub,ar:ar,bn:bnT},p;
  if(editId)p=db.collection('duas').doc(editId).update(data);
  else{data.order=Date.now();p=db.collection('duas').add(data)}
  p.then(function(){toast(editId?'আপডেট হয়েছে ✓':'যোগ হয়েছে ✓');resetForm()},function(e){toast('সংরক্ষণ হয়নি: '+e.message)});
 };
+
+/* লাইভ অনলাইন/অফলাইন: Realtime Database এর presence নোড */
+function setOnline(n){
+ var on=n>0,t=on?'অনলাইন · '+bn(n)+' জন':'অফলাইন';
+ document.querySelectorAll('.dot').forEach(function(d){d.classList.toggle('on',on)});
+ document.querySelectorAll('.ptxt').forEach(function(e){e.textContent=t});
+ $('livebox').classList.toggle('off',!on);
+ $('bOn').classList.toggle('on-g',on);
+ $('bOff').classList.toggle('on-r',!on);
+}
+function loadLive(){
+ try{
+  var r=firebase.database().ref('presence');
+  upres=r.on('value',function(s){var n=s.numChildren();$('a_now').textContent=bn(n);setOnline(n)},
+   function(e){setOnline(0);$('a_nowhint').textContent='লাইভ ডেটা পড়া যায়নি: '+e.message+' (Realtime Database Rules ও databaseURL চেক করুন)'});
+ }catch(e){$('a_nowhint').textContent='Realtime Database চালু করুন ও databaseURL বসান।'}
+}
 </script></body></html>
