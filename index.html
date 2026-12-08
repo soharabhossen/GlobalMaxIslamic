@@ -161,6 +161,7 @@ body.off .it,body.off .dn,body.off .fv,body.off .cp,body.off .cn,body.off .sw in
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 /* অ্যাডমিন অ্যাপ বা ডাটাবেস থেকে এখানে ডেটা লোড/সেভ হবে:
    "বিষয়ের নাম": [ ["আরবি", "বাংলা অর্থ"], ... ] */
@@ -273,7 +274,7 @@ $('ff').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new File
 
 /* ===== Firebase সংযোগ (অ্যাডমিন অ্যাপের সাথে) ===== */
 /* Firebase Console > Project settings > Your apps থেকে কপি করে বসান */
-var FB_CONFIG={apiKey:"AIzaSyC7vgSJordFLnRruXCQcnXWOwNwo5CJH50",authDomain:"globalmaxislamic.firebaseapp.com",projectId:"globalmaxislamic",storageBucket:"globalmaxislamic.firebasestorage.app",messagingSenderId:"1020826350929",appId:"1:1020826350929:web:552b32a8b2a1ad91100f70"};
+var FB_CONFIG={apiKey:"AIzaSyC7vgSJordFLnRruXCQcnXWOwNwo5CJH50",authDomain:"globalmaxislamic.firebaseapp.com",databaseURL:"https://globalmaxislamic-default-rtdb.firebaseio.com",projectId:"globalmaxislamic",storageBucket:"globalmaxislamic.firebasestorage.app",messagingSenderId:"1020826350929",appId:"1:1020826350929:web:552b32a8b2a1ad91100f70"};
 var curCat=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function setTx(id,v){var e=$(id);if(e&&v!==undefined&&v!==null&&v!=='')e.textContent=v}
@@ -302,6 +303,23 @@ if(typeof firebase!=='undefined'&&FB_CONFIG.apiKey!=='YOUR_API_KEY'){
   var fe=function(e){toast('ডাটা লোড হয়নি: '+(e.code||e.message))};
   fdb.collection('config').doc('app').onSnapshot(function(s){if(s.exists){var c=s.data();store('gml-cfg',JSON.stringify(c));applyCfg(c)}},fe);
   fdb.collection('duas').onSnapshot(function(q){var l=[];q.forEach(function(d){var x=d.data();x.id=d.id;l.push(x)});store('gml-duas',JSON.stringify(l));applyDuas(l)},fe);
+
+  /* ===== লাইভ presence: অ্যাপ খোলা থাকলে অনলাইন, বন্ধ/ব্যাকগ্রাউন্ডে গেলে অফলাইন ===== */
+  if(firebase.database){
+   var rtdb=firebase.database(),pres=null;
+   var goOn=function(){
+    if(pres||document.hidden)return;
+    pres=rtdb.ref('presence').push();
+    pres.onDisconnect().remove();
+    pres.set(true);
+   };
+   var goOff=function(){if(pres){pres.remove();pres=null}};
+   rtdb.ref('.info/connected').on('value',function(s){
+    if(s.val()===true){pres=null;goOn()}
+   });
+   document.addEventListener('visibilitychange',function(){document.hidden?goOff():goOn()});
+   addEventListener('pagehide',goOff);
+  }
  }catch(e){toast('Firebase ত্রুটি: '+e.message)}
 }else if(typeof firebase==='undefined'){toast('Firebase লাইব্রেরি লোড হয়নি, ইন্টারনেট দেখুন')
 }
