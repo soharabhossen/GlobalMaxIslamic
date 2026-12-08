@@ -102,7 +102,11 @@ header,.top{background:linear-gradient(180deg,rgba(245,225,170,.5),rgba(225,200,
 .sw input{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.95);box-shadow:0 8px 22px rgba(60,45,15,.09),inset 0 1.5px 2px #fff}
 .dc{background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,243,200,.4));backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:0 12px 28px rgba(60,45,15,.12),inset 0 2px 3px #fff}
 .card{background:linear-gradient(155deg,rgba(255,255,255,.66),rgba(255,255,255,.3));box-shadow:0 10px 24px rgba(60,45,15,.1),inset 0 1.5px 2px #fff}
+.empty{margin:30px 20px;text-align:center;color:#3a4d46;font-size:16px;line-height:1.7}
+.ar,.bn{white-space:pre-line}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* অফলাইন মোড: ডাটা-সংক্রান্ত বাটন বন্ধ */
+body.off .it,body.off .dn,body.off .fv,body.off .cp,body.off .cn,body.off .sw input{pointer-events:none;opacity:.5}
 </style></head><body>
 
 <div class="screen" id="home">
@@ -110,15 +114,15 @@ header,.top{background:linear-gradient(180deg,rgba(245,225,170,.5),rgba(225,200,
   <div class="tt"><h1><span class="n">𝑮𝑳𝑶𝑩𝑨𝑳 𝑴𝑨𝑿 𝑰𝑺𝑳𝑨𝑴𝑰𝑪</span><span class="pm"><svg viewBox="0 0 24 24"><path fill="#3a2606" d="M2 7l5 4 5-7 5 7 5-4-2 12H4z"/></svg>𝑷𝑹𝑬𝑴𝑰𝑼𝑴</span></h1></div>
   <label class="aa" title="ফন্ট সেট করুন">Aa<input type="file" id="ff" accept=".ttf,.otf,.woff,.woff2" hidden></label>
  </header>
- <div class="verse">“যারা মুমিন, তাদের জন্যে কি আল্লাহর স্মরণে এবং যে সত্য অবতীর্ণ হয়েছে, তার কারণে হৃদয় বিগলিত হওয়ার সময় আসেনি?”<b>[৫৭:১৬]</b></div>
+ <div class="verse"><span id="vt">“যারা মুমিন, তাদের জন্যে কি আল্লাহর স্মরণে এবং যে সত্য অবতীর্ণ হয়েছে, তার কারণে হৃদয় বিগলিত হওয়ার সময় আসেনি?”</span><b id="vr">[৫৭:১৬]</b></div>
  <div class="sw"><input id="q" placeholder="বিষয় খুঁজুন..." autocomplete="off"></div>
  <main class="grid" id="g"></main>
  <section class="dc" id="dc">
   <div class="tx">
-   <span class="bd"><svg viewBox="0 0 24 24"><path fill="#c8962e" d="M12 20.5l-1.4-1.3C5.8 14.7 3 12.1 3 8.8 3 6.1 5.1 4 7.8 4c1.5 0 3 .7 4.2 1.8C13.2 4.7 14.7 4 16.2 4 18.9 4 21 6.1 21 8.8c0 3.3-2.8 5.9-7.6 10.4L12 20.5z"/></svg>সাদাকায়ে জারিয়াহ</span>
-   <h3>গ্লোবাল ম্যাক্স ইসলামিকের সাথী হোন</h3>
-   <p>আপনার সাদাকাহর মাধ্যমে অ্যাপটির অগ্রযাত্রার সাথী হন।</p>
-   <button class="dn" id="dn">অনুদান করুন <span>→</span></button>
+   <span class="bd"><svg viewBox="0 0 24 24"><path fill="#c8962e" d="M12 20.5l-1.4-1.3C5.8 14.7 3 12.1 3 8.8 3 6.1 5.1 4 7.8 4c1.5 0 3 .7 4.2 1.8C13.2 4.7 14.7 4 16.2 4 18.9 4 21 6.1 21 8.8c0 3.3-2.8 5.9-7.6 10.4L12 20.5z"/></svg><span id="db">সাদাকায়ে জারিয়াহ</span></span>
+   <h3 id="dti">গ্লোবাল ম্যাক্স ইসলামিকের সাথী হোন</h3>
+   <p id="dtx">আপনার সাদাকাহর মাধ্যমে অ্যাপটির অগ্রযাত্রার সাথী হন।</p>
+   <button class="dn" id="dn"><em id="dbt" style="font-style:normal">অনুদান করুন</em> <span>→</span></button>
   </div>
   <svg class="il" viewBox="0 0 120 130" aria-hidden="true">
    <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c458"/><stop offset=".55" stop-color="#c89228"/><stop offset="1" stop-color="#8b5d0e"/></linearGradient><linearGradient id="bx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c797"/><stop offset="1" stop-color="#c9a36b"/></linearGradient></defs>
@@ -147,14 +151,16 @@ header,.top{background:linear-gradient(180deg,rgba(245,225,170,.5),rgba(225,200,
 <div class="dm" id="dm">
  <div class="ds" role="dialog" aria-label="অনুদান">
   <button class="dx" id="dx" aria-label="বন্ধ করুন">✕</button>
-  <h3>অনুদান করুন</h3>
-  <p class="hd">“সদকা কখনো সম্পদ কমায় না।”<b>[সহীহ মুসলিম]</b></p>
-  <p class="nt">ইসলামিক এই প্লাটফর্মটি সচল রাখতে ও দ্বীনি খেদমত চালিয়ে যেতে আপনার স্বেচ্ছায় অনুদান অত্যন্ত মূল্যবান। আপনার অনুদান অ্যাপটির উন্নয়ন, সার্ভার খরচ এবং নতুন ফিচার যুক্ত করতে সহায়তা করবে।</p>
+  <h3 id="mt">অনুদান করুন</h3>
+  <p class="hd"><span id="mh">“সদকা কখনো সম্পদ কমায় না।”</span><b id="mhr">[সহীহ মুসলিম]</b></p>
+  <p class="nt" id="mn">ইসলামিক এই প্লাটফর্মটি সচল রাখতে ও দ্বীনি খেদমত চালিয়ে যেতে আপনার স্বেচ্ছায় অনুদান অত্যন্ত মূল্যবান। আপনার অনুদান অ্যাপটির উন্নয়ন, সার্ভার খরচ এবং নতুন ফিচার যুক্ত করতে সহায়তা করবে।</p>
   <div id="pl"></div>
-  <p class="dd">নম্বরে চাপলে কপি হবে। অ্যাপ থেকে সেন্ড মানি করুন। আল্লাহ কবুল করুন।</p>
+  <p class="dd" id="mf">নম্বরে চাপলে কপি হবে। অ্যাপ থেকে সেন্ড মানি করুন। আল্লাহ কবুল করুন।</p>
  </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 /* অ্যাডমিন অ্যাপ বা ডাটাবেস থেকে এখানে ডেটা লোড/সেভ হবে:
    "বিষয়ের নাম": [ ["আরবি", "বাংলা অর্থ"], ... ] */
@@ -238,15 +244,16 @@ function draw(f){var g=$('g');g.innerHTML='';var n=0;
 $('q').oninput=function(){draw(this.value.trim())};draw('');
 
 /* ডিটেইল স্ক্রিন */
-function openCat(x){$('dt').textContent=x[1];var l=$('dl');l.innerHTML='';var a=D[x[1]];
- if(a&&a.length)a.forEach(function(d,i){var k=x[1]+i,c=document.createElement('div'),n=0;c.className='card';c.style.animationDelay=(i*80)+'ms';
-  c.innerHTML='<div class="ar">'+d[0]+'</div><div class="bn">'+d[1]+'</div><div class="ac"><button class="fv">♥ পছন্দ</button><button class="cp">কপি</button><button class="cn">০</button></div>';
+function openCat(x){curCat=x;renderCat(x);$('detail').scrollTop=0;$('detail').classList.add('on');history.pushState({d:1},'')}
+function renderCat(x){$('dt').textContent=x[1];var l=$('dl');l.innerHTML='';var a=D[x[1]];
+ if(a&&a.length)a.forEach(function(d,i){var k=x[1]+(d[2]||i),c=document.createElement('div'),n=0;c.className='card';c.style.animationDelay=(i*80)+'ms';
+  c.innerHTML='<div class="ar">'+esc(d[0])+'</div><div class="bn">'+esc(d[1])+'</div><div class="ac"><button class="fv">♥ পছন্দ</button><button class="cp">কপি</button><button class="cn">০</button></div>';
   var fv=c.querySelector('.fv');if(favs[k])fv.classList.add('on');
   fv.onclick=function(){favs[k]=!favs[k];fv.classList.toggle('on',favs[k]);store('gml-fav',JSON.stringify(favs));toast(favs[k]?'পছন্দে যোগ হয়েছে':'পছন্দ থেকে সরানো হয়েছে')};
   c.querySelector('.cp').onclick=function(){var s=d[0]+'\n'+d[1];(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast('কপি হয়েছে')},function(){toast('কপি করা যায়নি')})};
   var cn=c.querySelector('.cn');cn.onclick=function(){n++;cn.textContent=bnNum(n);if(navigator.vibrate)navigator.vibrate(15)};
   l.appendChild(c)});
- $('detail').scrollTop=0;$('detail').classList.add('on');history.pushState({d:1},'')}
+ else l.innerHTML='<p class="empty">এই বিষয়ে এখনো কোনো কন্টেন্ট যোগ করা হয়নি।</p>'}
 function closeCat(){$('detail').classList.remove('on')}
 $('bk').onclick=function(){history.back()};
 window.onpopstate=closeCat;
@@ -263,4 +270,44 @@ function useFont(b){return new FontFace('CustomBn',b).load().then(function(l){do
 function b64(u){var s=atob(u.split(',')[1]),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a.buffer}
 var sf=store('gml-font');if(sf)try{useFont(b64(sf))}catch(e){}
 $('ff').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){useFont(b64(r.result)).then(function(){store('gml-font',r.result);toast('ফন্ট সেট হয়েছে')},function(){toast('ফন্ট ফাইল ঠিক নয়')})};r.readAsDataURL(f)};
+
+/* ===== Firebase সংযোগ (অ্যাডমিন অ্যাপের সাথে) ===== */
+/* Firebase Console > Project settings > Your apps থেকে কপি করে বসান */
+var FB_CONFIG={apiKey:"AIzaSyC7vgSJordFLnRruXCQcnXWOwNwo5CJH50",authDomain:"globalmaxislamic.firebaseapp.com",projectId:"globalmaxislamic",storageBucket:"globalmaxislamic.firebasestorage.app",messagingSenderId:"1020826350929",appId:"1:1020826350929:web:552b32a8b2a1ad91100f70"};
+var curCat=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function setTx(id,v){var e=$(id);if(e&&v!==undefined&&v!==null&&v!=='')e.textContent=v}
+function applyCfg(c){
+ if(!c)return;
+ setTx('vt',c.verse);setTx('vr',c.verseRef);
+ if(c.searchPlaceholder)$('q').placeholder=c.searchPlaceholder;
+ setTx('db',c.donBadge);setTx('dti',c.donTitle);setTx('dtx',c.donText);setTx('dbt',c.donButton);
+ setTx('mt',c.mTitle);setTx('mh',c.mHadith);setTx('mhr',c.mHadithRef);setTx('mn',c.mNote);setTx('mf',c.mFooter);
+ if('bkash' in c)DON.bkash=String(c.bkash||'').replace(/\D/g,'');
+ if('nagad' in c)DON.nagad=String(c.nagad||'').replace(/\D/g,'');
+ if('bkashLogo' in c)DON.bkashLogo=c.bkashLogo||'';
+ if('nagadLogo' in c)DON.nagadLogo=c.nagadLogo||'';
+ drawDon()}
+function applyDuas(list){
+ var m={};
+ list.sort(function(a,b){return (a.order||0)-(b.order||0)});
+ list.forEach(function(d){(m[d.cat]=m[d.cat]||[]).push([d.ar||'',d.bn||'',d.id])});
+ Object.keys(D).forEach(function(k){D[k]=m[k]||[]});
+ if(curCat&&$('detail').classList.contains('on'))renderCat(curCat)}
+try{applyCfg(JSON.parse(store('gml-cfg')||'null'));applyDuas(JSON.parse(store('gml-duas')||'[]'))}catch(e){}
+if(typeof firebase!=='undefined'&&FB_CONFIG.apiKey!=='YOUR_API_KEY'){
+ try{
+  firebase.initializeApp(FB_CONFIG);
+  var fdb=firebase.firestore();
+  var fe=function(e){toast('ডাটা লোড হয়নি: '+(e.code||e.message))};
+  fdb.collection('config').doc('app').onSnapshot(function(s){if(s.exists){var c=s.data();store('gml-cfg',JSON.stringify(c));applyCfg(c)}},fe);
+  fdb.collection('duas').onSnapshot(function(q){var l=[];q.forEach(function(d){var x=d.data();x.id=d.id;l.push(x)});store('gml-duas',JSON.stringify(l));applyDuas(l)},fe);
+ }catch(e){toast('Firebase ত্রুটি: '+e.message)}
+}else if(typeof firebase==='undefined'){toast('Firebase লাইব্রেরি লোড হয়নি, ইন্টারনেট দেখুন')
+}
+
+/* ===== অফলাইন সাপোর্ট: সার্ভিস ওয়ার্কার + অফলাইন মোড ===== */
+if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
+function net(){document.body.classList.toggle('off',!navigator.onLine)}
+addEventListener('online',net);addEventListener('offline',net);net();
 </script></body></html>
