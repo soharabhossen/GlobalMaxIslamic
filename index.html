@@ -53,11 +53,6 @@ h1 .n{background:linear-gradient(180deg,#d8a438,#9e6e18 85%);-webkit-background-
 .card{margin:14px;padding:18px 16px 14px;border-radius:22px;border:1.5px solid rgba(255,255,255,.92);background:linear-gradient(155deg,rgba(255,255,255,.84),rgba(255,255,255,.52));backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);box-shadow:0 12px 26px rgba(15,35,28,.06),inset 0 1.5px 2px rgba(255,255,255,.95);animation:in .4s both}
 .ar{font-family:'Amiri',serif;font-size:26px;line-height:2;text-align:right;direction:rtl;color:#0c1f19;font-weight:700}
 .bn{font-size:16px;line-height:1.7;color:#1a2823;margin-top:6px}
-.ac{display:flex;gap:10px;margin-top:12px;align-items:center}
-.ac button{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.68);backdrop-filter:blur(12px);border-radius:20px;padding:7px 14px;cursor:pointer;color:var(--gold-dark);font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.05),inset 0 1px 1px #fff}
-.ac button:active{transform:scale(.93)}
-.ac .fv.on{background:linear-gradient(180deg,#e8ba4c,#b8862b);color:#ffffff;border-color:transparent}
-.cn{margin-left:auto;min-width:64px;background:linear-gradient(180deg,#fff3c4,#e6b94d,#b8862b)!important;color:#3a2606!important;font-weight:700}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:rgba(22,36,32,.88);backdrop-filter:blur(16px);color:#fff3c4;border:1px solid rgba(255,255,255,.35);padding:9px 18px;border-radius:22px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:40}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
@@ -113,7 +108,7 @@ header,.top{background:linear-gradient(180deg,rgba(245,225,170,.5),rgba(225,200,
 .sr b{flex:none;color:var(--gold-dark);font-size:22px;line-height:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* অফলাইন মোড: ডাটা-সংক্রান্ত বাটন বন্ধ */
-body.off .it,body.off .dn,body.off .fv,body.off .cp,body.off .cn,body.off .sw input{pointer-events:none;opacity:.5}
+body.off .it,body.off .dn,body.off .sw input{pointer-events:none;opacity:.5}
 </style></head><body>
 
 <div class="screen" id="home">
@@ -265,12 +260,8 @@ function rowBtn(label,count,i,fn){
 
 function renderCards(cat,a){
  var l=$('dl');
- if(a&&a.length)a.forEach(function(d,i){var k=cat+(d[2]||i),c=document.createElement('div'),n=0;c.className='card';c.style.animationDelay=(i*80)+'ms';
-  c.innerHTML='<div class="ar">'+esc(d[0])+'</div><div class="bn">'+esc(d[1])+'</div><div class="ac"><button class="fv">♥ পছন্দ</button><button class="cp">কপি</button><button class="cn">০</button></div>';
-  var fv=c.querySelector('.fv');if(favs[k])fv.classList.add('on');
-  fv.onclick=function(){favs[k]=!favs[k];fv.classList.toggle('on',favs[k]);store('gml-fav',JSON.stringify(favs));toast(favs[k]?'পছন্দে যোগ হয়েছে':'পছন্দ থেকে সরানো হয়েছে')};
-  c.querySelector('.cp').onclick=function(){var s=d[0]+'\n'+d[1];(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast('কপি হয়েছে')},function(){toast('কপি করা যায়নি')})};
-  var cn=c.querySelector('.cn');cn.onclick=function(){n++;cn.textContent=bnNum(n);if(navigator.vibrate)navigator.vibrate(15)};
+ if(a&&a.length)a.forEach(function(d,i){var c=document.createElement('div');c.className='card';c.style.animationDelay=(i*80)+'ms';
+  c.innerHTML='<div class="ar">'+esc(d[0])+'</div><div class="bn">'+esc(d[1])+'</div>';
   l.appendChild(c)});
  else l.innerHTML='<p class="empty">এই বিষয়ে এখনো কোনো কন্টেন্ট যোগ করা হয়নি।</p>'}
 
