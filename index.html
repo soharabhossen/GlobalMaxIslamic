@@ -44,6 +44,7 @@ h1 .n{background:linear-gradient(180deg,#d8a438,#9e6e18 85%);-webkit-background-
 .ic{width:84px;height:84px;border-radius:30px;border:1.5px solid rgba(200,150,46,.45);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.16) 52%,rgba(255,255,255,.42));backdrop-filter:blur(22px) saturate(185%);-webkit-backdrop-filter:blur(22px) saturate(185%);box-shadow:none}
 .ic::before{content:'';position:absolute;top:-42%;left:-28%;width:150%;height:82%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 55%,transparent 75%);transform:rotate(-16deg);pointer-events:none}
 .ic svg{width:46px;height:46px;position:relative;z-index:1;filter:none}
+.ic img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
 /* স্পষ্ট লেখা: গাঢ় রং, মোটা ও বড় ফন্ট */
 .lb{color:#1f1608;font-weight:800;font-size:16.5px;line-height:1.35;text-shadow:0 1px 0 #fff,0 0 6px rgba(255,255,255,.9)}
 .top{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;background:rgba(255,255,255,.72);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 8px 24px rgba(15,35,28,.06);position:sticky;top:0;z-index:5}
@@ -104,6 +105,12 @@ header,.top{background:linear-gradient(180deg,rgba(245,225,170,.5),rgba(225,200,
 .card{background:linear-gradient(155deg,rgba(255,255,255,.66),rgba(255,255,255,.3));box-shadow:0 10px 24px rgba(60,45,15,.1),inset 0 1.5px 2px #fff}
 .empty{margin:30px 20px;text-align:center;color:#3a4d46;font-size:16px;line-height:1.7}
 .ar,.bn{white-space:pre-line}
+/* সাব-ক্যাটাগরি / সাব-লেভেল তালিকা */
+.sr{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 28px);margin:10px 14px;padding:16px 18px;border-radius:22px;border:1.5px solid rgba(255,255,255,.9);background:linear-gradient(155deg,rgba(255,255,255,.7),rgba(255,255,255,.3));backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:0 8px 22px rgba(60,45,15,.1),inset 0 1.5px 2px rgba(255,255,255,.95);font-weight:800;font-size:17px;line-height:1.5;color:#1f1608;cursor:pointer;text-align:left;animation:in .4s both;transition:transform .2s}
+.sr:active{transform:scale(.97)}
+.sr span{flex:1;min-width:0}
+.sr i{flex:none;font-style:normal;font-size:13px;font-weight:700;color:var(--gold-dark);padding:2px 10px;border-radius:12px;background:rgba(255,243,200,.8);border:1px solid rgba(200,150,46,.35)}
+.sr b{flex:none;color:var(--gold-dark);font-size:22px;line-height:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* অফলাইন মোড: ডাটা-সংক্রান্ত বাটন বন্ধ */
 body.off .it,body.off .dn,body.off .fv,body.off .cp,body.off .cn,body.off .sw input{pointer-events:none;opacity:.5}
@@ -111,7 +118,7 @@ body.off .it,body.off .dn,body.off .fv,body.off .cp,body.off .cn,body.off .sw in
 
 <div class="screen" id="home">
  <header>
-  <div class="tt"><h1><span class="n">𝑮𝑳𝑶𝑩𝑨𝑳 𝑴𝑨𝑿 𝑰𝑺𝑳𝑨𝑴𝑰𝑪</span><span class="pm"><svg viewBox="0 0 24 24"><path fill="#3a2606" d="M2 7l5 4 5-7 5 7 5-4-2 12H4z"/></svg>𝑷𝑹𝑬𝑴𝑰𝑼𝑴</span></h1></div>
+  <div class="tt"><h1><span class="n" id="at">𝑮𝑳𝑶𝑩𝑨𝑳 𝑴𝑨𝑿 𝑰𝑺𝑳𝑨𝑴𝑰𝑪</span><span class="pm" id="pm1"><svg viewBox="0 0 24 24"><path fill="#3a2606" d="M2 7l5 4 5-7 5 7 5-4-2 12H4z"/></svg><em id="b1" style="font-style:normal">𝑷𝑹𝑬𝑴𝑰𝑼𝑴</em></span></h1></div>
   <label class="aa" title="ফন্ট সেট করুন">Aa<input type="file" id="ff" accept=".ttf,.otf,.woff,.woff2" hidden></label>
  </header>
  <div class="verse"><span id="vt">“যারা মুমিন, তাদের জন্যে কি আল্লাহর স্মরণে এবং যে সত্য অবতীর্ণ হয়েছে, তার কারণে হৃদয় বিগলিত হওয়ার সময় আসেনি?”</span><b id="vr">[৫৭:১৬]</b></div>
@@ -164,7 +171,7 @@ body.off .it,body.off .dn,body.off .fv,body.off .cp,body.off .cn,body.off .sw in
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 /* অ্যাডমিন অ্যাপ বা ডাটাবেস থেকে এখানে ডেটা লোড/সেভ হবে:
-   "বিষয়ের নাম": [ ["আরবি", "বাংলা অর্থ"], ... ] */
+   "বিষয়ের নাম": [ ["আরবি", "বাংলা অর্থ", id, sub, sub2], ... ] */
 var D={
 "সালাত":[],"সকাল - সন্ধ্যা":[],"ঘুম":[],"রমাদান - সিয়াম":[],"কুরআনের দোয়া":[],"খাদ্য ও পানীয়":[],
 "অসুস্থতা - মৃত্যু":[],"রুকইয়াহ":[],"আশ্রয় প্রার্থনা":[],"সামাজিক":[],"পরিবার":[],"সম্পত্তি - রিজিক":[],
@@ -200,6 +207,7 @@ function drawDon(){
   l.appendChild(b)});
  $('dc').style.display=any?'':'none'}
 
+/* হোম বাটন: [আইকন-কী, নাম, ছবি(ঐচ্ছিক)] — অ্যাডমিন থেকে আসা বাটন এটিকে বদলে দেয় */
 var items=[
 ["mosque","সালাত"],["horizon","সকাল - সন্ধ্যা"],["crescent","ঘুম"],["ramadan","রমাদান - সিয়াম"],["quran","কুরআনের দোয়া"],["food","খাদ্য ও পানীয়"],
 ["health","অসুস্থতা - মৃত্যু"],["ruqyah","রুকইয়াহ"],["shield","আশ্রয় প্রার্থনা"],["social","সামাজিক"],["family","পরিবার"],["rizq","সম্পত্তি - রিজিক"],
@@ -240,14 +248,24 @@ function toast(m){var t=$('t');t.textContent=m;t.classList.add('on');clearTimeou
 function draw(f){var g=$('g');g.innerHTML='';var n=0;
  items.forEach(function(x,i){if(f&&x[1].indexOf(f)<0)return;
   var b=document.createElement('button');b.className='it';b.style.animationDelay=(n++*35)+'ms';
-  b.innerHTML='<span class="ic">'+vipIcon(x[0])+'</span><span class="lb">'+x[1]+'</span>';
+  b.innerHTML='<span class="ic">'+(x[2]?'<img src="'+esc(x[2])+'" alt="">':vipIcon(x[0]))+'</span><span class="lb">'+esc(x[1])+'</span>';
   b.onclick=function(){openCat(x)};g.appendChild(b)})}
 $('q').oninput=function(){draw(this.value.trim())};draw('');
 
-/* ডিটেইল স্ক্রিন */
-function openCat(x){curCat=x;renderCat(x);$('detail').scrollTop=0;$('detail').classList.add('on');history.pushState({d:1},'')}
-function renderCat(x){$('dt').textContent=x[1];var l=$('dl');l.innerHTML='';var a=D[x[1]];
- if(a&&a.length)a.forEach(function(d,i){var k=x[1]+(d[2]||i),c=document.createElement('div'),n=0;c.className='card';c.style.animationDelay=(i*80)+'ms';
+/* ===== তিন স্তরের নেভিগেশন: মূল বিষয় > সাব-ক্যাটাগরি > সাব-লেভেল > কন্টেন্ট ===== */
+var curCat=null,SUBS=[],nv={sub:'',sub2:'',dr:false};
+function stState(){return {d:1,s:nv.sub,s2:nv.sub2,dr:nv.dr?1:0}}
+function openCat(x){curCat=x;nv={sub:'',sub2:'',dr:false};renderCat(x);$('detail').scrollTop=0;$('detail').classList.add('on');history.pushState(stState(),'')}
+function goNav(n){nv=n;history.pushState(stState(),'');renderCat(curCat);$('detail').scrollTop=0}
+
+function rowBtn(label,count,i,fn){
+ var b=document.createElement('button');b.className='sr';b.style.animationDelay=(i*60)+'ms';
+ b.innerHTML='<span>'+esc(label)+'</span><i>'+bnNum(count)+'</i><b>›</b>';
+ b.onclick=fn;return b}
+
+function renderCards(cat,a){
+ var l=$('dl');
+ if(a&&a.length)a.forEach(function(d,i){var k=cat+(d[2]||i),c=document.createElement('div'),n=0;c.className='card';c.style.animationDelay=(i*80)+'ms';
   c.innerHTML='<div class="ar">'+esc(d[0])+'</div><div class="bn">'+esc(d[1])+'</div><div class="ac"><button class="fv">♥ পছন্দ</button><button class="cp">কপি</button><button class="cn">০</button></div>';
   var fv=c.querySelector('.fv');if(favs[k])fv.classList.add('on');
   fv.onclick=function(){favs[k]=!favs[k];fv.classList.toggle('on',favs[k]);store('gml-fav',JSON.stringify(favs));toast(favs[k]?'পছন্দে যোগ হয়েছে':'পছন্দ থেকে সরানো হয়েছে')};
@@ -255,9 +273,49 @@ function renderCat(x){$('dt').textContent=x[1];var l=$('dl');l.innerHTML='';var 
   var cn=c.querySelector('.cn');cn.onclick=function(){n++;cn.textContent=bnNum(n);if(navigator.vibrate)navigator.vibrate(15)};
   l.appendChild(c)});
  else l.innerHTML='<p class="empty">এই বিষয়ে এখনো কোনো কন্টেন্ট যোগ করা হয়নি।</p>'}
-function closeCat(){$('detail').classList.remove('on')}
+
+function renderCat(x){
+ var cat=x[1],l=$('dl'),all=D[cat]||[];l.innerHTML='';
+ var subs=SUBS.filter(function(s){return s.cat===cat});
+ function by(id){return subs.filter(function(s){return s.id===id})[0]}
+ var title=cat;
+ if(nv.sub2){
+  /* স্তর ৩: সাব-লেভেলের কন্টেন্ট */
+  var s2=by(nv.sub2);if(s2)title=s2.title;
+  $('dt').textContent=title;
+  renderCards(cat,all.filter(function(d){return d[3]===nv.sub&&d[4]===nv.sub2}));
+ }else if(nv.sub){
+  /* স্তর ২: সাব-ক্যাটাগরির ভেতরে */
+  var s=by(nv.sub);if(s)title=s.title;
+  $('dt').textContent=title;
+  var kids=subs.filter(function(k){return k.parent===nv.sub});
+  var dir=all.filter(function(d){return d[3]===nv.sub&&!d[4]});
+  if(nv.dr||!kids.length)renderCards(cat,dir);
+  else{
+   var i=0;
+   kids.forEach(function(k){l.appendChild(rowBtn(k.title,all.filter(function(d){return d[4]===k.id}).length,i++,function(){goNav({sub:nv.sub,sub2:k.id,dr:false})}))});
+   if(dir.length)l.appendChild(rowBtn('সরাসরি',dir.length,i++,function(){goNav({sub:nv.sub,sub2:'',dr:true})}));
+  }
+ }else{
+  /* স্তর ১: মূল বিষয় — আগে সাব-ক্যাটাগরির তালিকা */
+  $('dt').textContent=cat;
+  var top=subs.filter(function(k){return !k.parent});
+  var dir0=all.filter(function(d){return !d[3]});
+  if(nv.dr||!top.length)renderCards(cat,dir0);
+  else{
+   var j=0;
+   top.forEach(function(k){l.appendChild(rowBtn(k.title,all.filter(function(d){return d[3]===k.id}).length,j++,function(){goNav({sub:k.id,sub2:'',dr:false})}))});
+   if(dir0.length)l.appendChild(rowBtn('সরাসরি',dir0.length,j++,function(){goNav({sub:'',sub2:'',dr:true})}));
+  }
+ }
+}
+function closeCat(){$('detail').classList.remove('on');nv={sub:'',sub2:'',dr:false}}
 $('bk').onclick=function(){history.back()};
-window.onpopstate=closeCat;
+window.onpopstate=function(e){
+ var st=e.state;
+ if(st&&st.d&&curCat){nv={sub:st.s||'',sub2:st.s2||'',dr:!!st.dr};renderCat(curCat);$('detail').scrollTop=0;$('detail').classList.add('on')}
+ else closeCat();
+};
 
 /* অনুদান */
 loadDon();drawDon();
@@ -275,8 +333,8 @@ $('ff').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new File
 /* ===== Firebase সংযোগ (অ্যাডমিন অ্যাপের সাথে) ===== */
 /* Firebase Console > Project settings > Your apps থেকে কপি করে বসান */
 var FB_CONFIG={apiKey:"AIzaSyC7vgSJordFLnRruXCQcnXWOwNwo5CJH50",authDomain:"globalmaxislamic.firebaseapp.com",databaseURL:"https://globalmaxislamic-default-rtdb.firebaseio.com",projectId:"globalmaxislamic",storageBucket:"globalmaxislamic.firebasestorage.app",messagingSenderId:"1020826350929",appId:"1:1020826350929:web:552b32a8b2a1ad91100f70"};
-var curCat=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fancy(s){return String(s).replace(/[A-Za-z]/g,function(ch){return String.fromCodePoint(0x1D468+ch.toUpperCase().charCodeAt(0)-65)})}
 function setTx(id,v){var e=$(id);if(e&&v!==undefined&&v!==null&&v!=='')e.textContent=v}
 function applyCfg(c){
  if(!c)return;
@@ -288,37 +346,55 @@ function applyCfg(c){
  if('nagad' in c)DON.nagad=String(c.nagad||'').replace(/\D/g,'');
  if('bkashLogo' in c)DON.bkashLogo=c.bkashLogo||'';
  if('nagadLogo' in c)DON.nagadLogo=c.nagadLogo||'';
+ if(c.appTitle){var ft=fancy(c.appTitle);$('at').textContent=ft;document.title=ft}
+ if('badge' in c){$('b1').textContent=fancy(c.badge);$('pm1').style.display=c.badge?'':'none'}
  drawDon()}
+function rerender(){if(curCat&&$('detail').classList.contains('on'))renderCat(curCat)}
 function applyDuas(list){
  var m={};
  list.sort(function(a,b){return (a.order||0)-(b.order||0)});
- list.forEach(function(d){(m[d.cat]=m[d.cat]||[]).push([d.ar||'',d.bn||'',d.id])});
- Object.keys(D).forEach(function(k){D[k]=m[k]||[]});
- if(curCat&&$('detail').classList.contains('on'))renderCat(curCat)}
-try{applyCfg(JSON.parse(store('gml-cfg')||'null'));applyDuas(JSON.parse(store('gml-duas')||'[]'))}catch(e){}
+ list.forEach(function(d){(m[d.cat]=m[d.cat]||[]).push([d.ar||'',d.bn||'',d.id,d.sub||'',d.sub2||''])});
+ Object.keys(D).forEach(function(k){D[k]=[]});Object.keys(m).forEach(function(k){D[k]=m[k]});
+ rerender()}
+function applySubs(list){
+ list.sort(function(a,b){return (a.order||0)-(b.order||0)});
+ SUBS=list.map(function(s){return {id:s.id,cat:s.cat,title:s.title||'',order:s.order||0,parent:s.parent||''}});
+ rerender()}
+/* অ্যাডমিনের বাটন (নাম + ছবি + ক্রম) রিয়েল-টাইমে হোম গ্রিডে বসায় */
+var DK={},DEFITEMS=items.slice();items.forEach(function(x){DK[x[1]]=x[0]});
+function applyBtns(l){
+ l.sort(function(a,b){return (a.order||0)-(b.order||0)});
+ items=l.length?l.map(function(b){return [DK[b.title]||'crescent',b.title||'',b.img||'']}):DEFITEMS.slice();
+ draw($('q').value.trim());
+ if(curCat&&$('detail').classList.contains('on')&&!items.some(function(x){return x[1]===curCat[1]})){curCat=null;closeCat()}
+}
+try{applyCfg(JSON.parse(store('gml-cfg')||'null'));applySubs(JSON.parse(store('gml-subs')||'[]'));applyDuas(JSON.parse(store('gml-duas')||'[]'));applyBtns(JSON.parse(store('gml-btns')||'[]'))}catch(e){}
 if(typeof firebase!=='undefined'&&FB_CONFIG.apiKey!=='YOUR_API_KEY'){
  try{
   firebase.initializeApp(FB_CONFIG);
   var fdb=firebase.firestore();
   var fe=function(e){toast('ডাটা লোড হয়নি: '+(e.code||e.message))};
   fdb.collection('config').doc('app').onSnapshot(function(s){if(s.exists){var c=s.data();store('gml-cfg',JSON.stringify(c));applyCfg(c)}},fe);
+  fdb.collection('buttons').onSnapshot(function(q){var l=[];q.forEach(function(d){var x=d.data();x.id=d.id;l.push(x)});store('gml-btns',JSON.stringify(l));applyBtns(l)},fe);
+  fdb.collection('subcats').onSnapshot(function(q){var l=[];q.forEach(function(d){var x=d.data();x.id=d.id;l.push(x)});store('gml-subs',JSON.stringify(l));applySubs(l)},fe);
   fdb.collection('duas').onSnapshot(function(q){var l=[];q.forEach(function(d){var x=d.data();x.id=d.id;l.push(x)});store('gml-duas',JSON.stringify(l));applyDuas(l)},fe);
 
-  /* ===== লাইভ presence: অ্যাপ খোলা থাকলে অনলাইন, বন্ধ/ব্যাকগ্রাউন্ডে গেলে অফলাইন ===== */
+  /* ===== লাইভ presence: শুধু অ্যাপের ভেতরে (সামনে) থাকলে অনলাইন; ব্যাকগ্রাউন্ডে বা বন্ধ থাকলে অফলাইন ===== */
   if(firebase.database){
-   var rtdb=firebase.database(),pres=null;
+   var rtdb=firebase.database(),pres=null,TS=firebase.database.ServerValue.TIMESTAMP;
    var goOn=function(){
     if(pres||document.hidden)return;
     pres=rtdb.ref('presence').push();
     pres.onDisconnect().remove();
-    pres.set(true);
+    pres.set({ts:TS});
    };
    var goOff=function(){if(pres){pres.remove();pres=null}};
-   rtdb.ref('.info/connected').on('value',function(s){
-    if(s.val()===true){pres=null;goOn()}
-   });
-   document.addEventListener('visibilitychange',function(){document.hidden?goOff():goOn()});
-   addEventListener('pagehide',goOff);
+   rtdb.ref('.info/connected').on('value',function(s){if(s.val()===true){pres=null;goOn()}});
+   setInterval(function(){if(pres&&!document.hidden)pres.update({ts:TS})},20000);
+   var vis=function(){document.hidden?goOff():goOn()};
+   document.addEventListener('visibilitychange',vis);
+   addEventListener('pageshow',vis);
+   addEventListener('pagehide',function(e){if(!e.persisted)goOff()});
   }
  }catch(e){toast('Firebase ত্রুটি: '+e.message)}
 }else if(typeof firebase==='undefined'){toast('Firebase লাইব্রেরি লোড হয়নি, ইন্টারনেট দেখুন')
